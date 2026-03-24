@@ -47,6 +47,11 @@ const LeftSection = styled.div`
   color: white;
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
 
   &::before {
     content: '';
@@ -59,12 +64,21 @@ const LeftSection = styled.div`
     transform: rotate(-15deg);
     opacity: 0.1;
     z-index: 1;
+  }
 
-    @media (max-width: 768px) {
+  @media (max-width: 768px) {
     padding: 40px 20px;
     min-height: auto;
   }
-  }
+`;
+
+const LogoImg = styled.img`
+  width: 80%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.4)) brightness(1.1);
+  position: relative;
+  z-index: 2;
 `;
 
 const RightSection = styled.div`
@@ -86,21 +100,23 @@ const RightSection = styled.div`
 `;
 
 const WelcomeTitle = styled.h1`
-  font-size: 3.5rem;
-  margin-bottom: 20px;
+  font-size: 2.8rem;
+  margin: 0;
+  text-align: center;
   position: relative;
   z-index: 2;
 
   @media (max-width: 768px) {
-    font-size: 2.5rem;
+    font-size: 2rem;
   }
 `;
 
 const WelcomeText = styled.p`
   font-size: 1.1rem;
   line-height: 1.6;
-  margin-bottom: 30px;
   opacity: 0.9;
+  text-align: center;
+  margin: 0;
   position: relative;
   z-index: 2;
 
@@ -238,6 +254,7 @@ const ForgotPassword = () => {
     <ForgotContainer>
       <ForgotCard>
         <LeftSection>
+          <LogoImg src={logo} alt="VERBO Logo" />
           <WelcomeTitle>Reset Password</WelcomeTitle>
           <WelcomeText>
             Don't worry! It happens to the best of us. Enter your email address and
@@ -245,26 +262,7 @@ const ForgotPassword = () => {
           </WelcomeText>
         </LeftSection>
         <RightSection>
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '10px',
-            marginTop: '-40px',
-            marginLeft: '-10px',
-            width: '100%'
-          }}>
-            <img
-                src={logo}
-                alt="VERBO Logo"
-                style={{
-                  marginTop: '15px',
-                  height: '200px',
-                  objectFit: 'contain'
-                }}
-            />
-            <Title style={{margin: 0}}>FORGOT PASSWORD</Title>
-          </div>
+          <Title>FORGOT PASSWORD</Title>
           <Subtitle>
             Enter your email address below and we'll send you a link to reset your password
           </Subtitle>
