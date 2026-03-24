@@ -185,6 +185,9 @@ const Bots = () => {
 
       <div className={`sidebar ${isSidebarOpen ? 'open' : 'closed'}`}>
         <div className="sidebar-content">
+          <div className="sidebar-logo">
+            <img src={logo} alt="VERBO Logo" />
+          </div>
           <div className="nav-buttons">
             <button
               className={`nav-button ${location.pathname === '/dashboard' ? 'active' : ''}`}
@@ -211,11 +214,6 @@ const Bots = () => {
       <div className="main-content">
         <div className="dashboard-header"
           style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <img
-            src={logo}
-            alt="VERBO Logo"
-            style={{ height: '150px', marginLeft: '20px' }}
-          />
           <h1>{t('situations')}</h1>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
             <button onClick={goToDashboard} className="logout-button">
@@ -266,32 +264,29 @@ const Bots = () => {
                   ).map(([categoryName, botsInCategory]) => (
                     <div key={categoryName} className="bot-category-section">
                       <h2 className="category-title">{categoryName}</h2>
-                      <div className="bots-grid">
+                      <div className="suggested-bots-grid">
                         {botsInCategory.map((bot) => {
                           const difficulty = getDifficultyLabel(bot.difficulty);
                           return (
                             <div
                               key={bot.id}
-                              className="bot-card"
+                              className="suggested-bot-card"
                               onClick={() => handleBotClick(bot.id)}
                             >
-                              <div className="bot-card-image">
+                              <div className="suggested-bot-avatar">
                                 <img
                                   src={getBotPicture(bot.id)}
                                   alt={`${bot.gender} bot`}
-                                  className="object-contain w-full h-full"
                                 />
                               </div>
-                              <div className="bot-card-content">
-                                <div className="bot-card-header">
-                                  <h3>{bot.bot_name}</h3>
-                                  <span
-                                    className="difficulty-badge"
-                                    style={{ backgroundColor: difficulty.color }}
-                                  >
-                                    {difficulty.label}
-                                  </span>
-                                </div>
+                              <div className="suggested-bot-info">
+                                <span className="suggested-bot-name">{bot.bot_name}</span>
+                                <span
+                                  className="difficulty-badge"
+                                  style={{ backgroundColor: difficulty.color }}
+                                >
+                                  {difficulty.label}
+                                </span>
                               </div>
                             </div>
                           );

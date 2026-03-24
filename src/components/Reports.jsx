@@ -134,6 +134,9 @@ const Reports = () => {
 
       <div className={`sidebar ${isSidebarOpen ? 'open' : 'closed'}`}>
         <div className="sidebar-content">
+          <div className="sidebar-logo">
+            <img src={logo} alt="VERBO Logo" />
+          </div>
           <div className="nav-buttons">
             <button
               className={`nav-button ${location.pathname === '/dashboard' ? 'active' : ''}`}
@@ -160,11 +163,6 @@ const Reports = () => {
       <div className="main-content">
         <div className="dashboard-header"
           style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <img
-            src={logo}
-            alt="VERBO Logo"
-            style={{ height: '150px', marginLeft: '20px' }}
-          />
           <h1>{t('reports_name')}</h1>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
             <button onClick={goToDashboard} className="logout-button">
@@ -182,7 +180,7 @@ const Reports = () => {
               <h2>{t('reports.yourReports')}</h2>
             </div>
 
-            <div className="bots-grid">
+            <div className="reports-page-grid">
               {loading ? (
                 <div className="loading">{t('reports.loading')}</div>
               ) : error ? (
@@ -195,49 +193,46 @@ const Reports = () => {
                 </div>
               ) : (
                 reports.map((report) => (
-                  <div key={report.id} className={`bot-card${accessType === 'free' ? ' free-access' : ''}`}>
-                    <div className="bot-card-content">
-                      <div className="bot-card-header">
-                        <div className="bot-info">
-                          <h3>{report.situations?.bot_name || t('reports.unknownBot')}</h3>
-                          <div className="report-date">
-                            <Calendar size={14} style={{ marginRight: '6px' }} />
-                            {formatDate(report.completed_at)}
-                          </div>
+                  <div key={report.id} className={`report-page-card${accessType === 'free' ? ' free-access' : ''}`}>
+                    <div className="report-page-header">
+                      <div className="bot-info">
+                        <h3>{report.situations?.bot_name || t('reports.unknownBot')}</h3>
+                        <div className="report-date">
+                          <Calendar size={13} style={{ marginRight: '5px' }} />
+                          {formatDate(report.completed_at)}
                         </div>
-
-                        <span
-                          className="difficulty-badge"
-                          style={{ backgroundColor: getSuccessColor(report.overall_success) }}
-                        >
-                          {report.overall_success}% {t('reports.success')}
-                        </span>
                       </div>
-
-                      {accessType !== 'free' && (
-                        <div className="report-details">
-                          <div className="report-metrics">
-                            <h4>{t('reports.communicationMetrics')}</h4>
-                            <p>{t('reports.assertive')}: {report.assertive_percent}%</p>
-                            <p>{t('reports.aggressive')}: {report.aggressive_percent}%</p>
-                            <p>{t('reports.passive')}: {report.passive_percent}%</p>
-                          </div>
-
-                          <div className="report-good-points">
-                            <h4>{t('reports.goodPoints')}</h4>
-                            <p>{report.dialogue_good_points}</p>
-                          </div>
-
-                          <div className="report-recommendations">
-                            <h4>{t('reports.recommendations')}</h4>
-                            <ul>
-                              <li>{report.recommendation1}</li>
-                              <li>{report.recommendation2}</li>
-                            </ul>
-                          </div>
-                        </div>
-                      )}
+                      <span
+                        className="difficulty-badge"
+                        style={{ backgroundColor: getSuccessColor(report.overall_success) }}
+                      >
+                        {report.overall_success}% {t('reports.success')}
+                      </span>
                     </div>
+
+                    {accessType !== 'free' && (
+                      <div className="report-details">
+                        <div className="report-metrics">
+                          <h4>{t('reports.communicationMetrics')}</h4>
+                          <p>{t('reports.assertive')}: {report.assertive_percent}%</p>
+                          <p>{t('reports.aggressive')}: {report.aggressive_percent}%</p>
+                          <p>{t('reports.passive')}: {report.passive_percent}%</p>
+                        </div>
+
+                        <div className="report-good-points">
+                          <h4>{t('reports.goodPoints')}</h4>
+                          <p>{report.dialogue_good_points}</p>
+                        </div>
+
+                        <div className="report-recommendations">
+                          <h4>{t('reports.recommendations')}</h4>
+                          <ul>
+                            <li>{report.recommendation1}</li>
+                            <li>{report.recommendation2}</li>
+                          </ul>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 ))
               )}

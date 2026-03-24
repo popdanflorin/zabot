@@ -8,7 +8,7 @@ const ResetContainer = styled.div`
   display: flex;
   min-height: 100vh;
   width: 100%;
-  background: linear-gradient(135deg, #6c5ce7, #a367dc);
+  background: linear-gradient(135deg, #7c3aed, #a367dc);
   align-items: center;
   justify-content: center;
   margin: 0;
@@ -42,7 +42,7 @@ const ResetCard = styled.div`
 
 const LeftSection = styled.div`
   flex: 1;
-  background: linear-gradient(135deg, #6c5ce7, #a367dc);
+  background: linear-gradient(135deg, #7c3aed, #a367dc);
   padding: 60px;
   color: white;
   position: relative;
@@ -111,7 +111,7 @@ const WelcomeText = styled.p`
 `;
 
 const Title = styled.h2`
-  color: #6c5ce7;
+  color: #7c3aed;
   text-align: center;
   margin-bottom: 40px;
   font-size: 1.8rem;
@@ -150,8 +150,8 @@ const Input = styled.input`
   &:focus {
     outline: none;
     background: #fff;
-    border-color: #6c5ce7;
-    box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.1);
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.1);
   }
 `;
 
@@ -173,7 +173,7 @@ const PasswordToggle = styled.button`
   transition: color 0.3s;
 
   &:hover {
-    color: #6c5ce7;
+    color: #7c3aed;
   }
 
   &:focus {
@@ -184,7 +184,7 @@ const PasswordToggle = styled.button`
 const Button = styled.button`
   width: 100%;
   padding: 15px;
-  background: #6c5ce7;
+  background: #7c3aed;
   color: white;
   border: none;
   border-radius: 10px;
@@ -207,7 +207,7 @@ const BackToLogin = styled(Link)`
   display: block;
   text-align: center;
   margin-top: 20px;
-  color: #6c5ce7;
+  color: #7c3aed;
   text-decoration: none;
   font-size: 14px;
 

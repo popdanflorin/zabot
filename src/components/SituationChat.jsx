@@ -446,8 +446,6 @@ const SituationChat = ({ situations }) => {
         </div>
       </div>
 
-      <elevenlabs-convai agent-id="agent_3101kfdnfythexpbxwg64z4hjxn1"></elevenlabs-convai><script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
-
       {/* Chat Content */}
       <div className="chat-content">
         <div className="chat-header">

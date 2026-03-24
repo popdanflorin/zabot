@@ -444,6 +444,9 @@ const Dashboard = () => {
 
       <div className={`sidebar ${isSidebarOpen ? 'open' : 'closed'}`}>
         <div className="sidebar-content">
+          <div className="sidebar-logo">
+            <img src={logo} alt="VERBO Logo" />
+          </div>
           <div className="nav-buttons">
             <button
               className={`nav-button ${location.pathname === '/dashboard' ? 'active' : ''}`}
@@ -470,11 +473,6 @@ const Dashboard = () => {
       <div className="main-content">
         <div className="dashboard-header"
           style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <img
-            src={logo}
-            alt="VERBO Logo"
-            className="logo"
-          />
           <h1>{t('dashboard')}</h1>
           <select
             className="language-select"
@@ -542,7 +540,7 @@ const Dashboard = () => {
               <h2>{t('latest_reports')}</h2>
               <a href="/reports" className="see-all-link">{t('view_all_reports')}</a>
             </div>
-            <div className="reports-grid">
+            <div className="latest-reports-grid">
               {loading ? (
                 <div className="loading">{t('loading_reports')}</div>
               ) : error ? (
@@ -551,17 +549,20 @@ const Dashboard = () => {
                 <div className="no-reports">{t('no_reports')}</div>
               ) : (
                 reports.map((report) => (
-                  <div key={report.id} className="report-card">
-                    <h3>{report.situations?.bot_name || 'Unknown Bot'}</h3>
-                    <span
-                      className="difficulty-badge"
-                      style={{ backgroundColor: getSuccessColor(report.overall_success) }}
-                    >
-                      {report.overall_success}{t('success')}
-                    </span>
+                  <div key={report.id} className="latest-report-card">
+                    <div className="latest-report-top">
+                      <span className="latest-report-name">{report.situations?.bot_name || 'Unknown Bot'}</span>
+                      <span
+                        className="difficulty-badge"
+                        style={{ backgroundColor: getSuccessColor(report.overall_success) }}
+                      >
+                        {report.overall_success}{t('success')}
+                      </span>
+                    </div>
                     <span className="report-date">
-                      <Calendar size={14} style={{ marginRight: '6px' }} />
-                      {formatDate(report.completed_at)}</span>
+                      <Calendar size={12} style={{ marginRight: '5px', flexShrink: 0 }} />
+                      {formatDate(report.completed_at)}
+                    </span>
                   </div>
                 ))
               )}
@@ -571,29 +572,30 @@ const Dashboard = () => {
               <h2>{t('suggested_situations')}</h2>
               <a href="/bots" className="see-all-link">{t('view_all_situations')}</a>
             </div>
-            <div className="reports-grid">
+            <div className="suggested-bots-grid">
               {suggestedBots.map((bot) => (
                 <div
                   key={bot.id}
-                  className="report-card"
+                  className="suggested-bot-card"
                   onClick={() => navigate(`/situation/${bot.id}`)}
-                  style={{ cursor: 'pointer' }}
                 >
-                  <h3>{bot.bot_name}</h3>
-                  <span
-                    className="difficulty-badge"
-                    style={{ backgroundColor: getDifficultyLabel(bot.difficulty).color }}
-                  >
-                    {getDifficultyText(bot.difficulty)}
-                  </span>
-                  <div className="bot-card-image">
+                  <div className="suggested-bot-avatar">
                     <img
                       src={getBotPicture(bot.id)}
                       alt={`${bot.gender} bot`}
                     />
                   </div>
-                  <div className="bot-card-category">
-                    {bot.categories?.title || 'Uncategorized'}
+                  <div className="suggested-bot-info">
+                    <span className="suggested-bot-name">{bot.bot_name}</span>
+                    <span
+                      className="difficulty-badge"
+                      style={{ backgroundColor: getDifficultyLabel(bot.difficulty).color }}
+                    >
+                      {getDifficultyText(bot.difficulty)}
+                    </span>
+                    <span className="suggested-bot-category">
+                      {bot.categories?.title || 'Uncategorized'}
+                    </span>
                   </div>
                 </div>
               ))}
